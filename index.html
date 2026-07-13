@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇯🇵 Japão — Roteiro Agosto 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --paper2: #ede7d9;
+    --red: #c0392b;
+    --gold: #b8860b;
+    --muted: #7a6e60;
+    --done-bg: #e8f5e9;
+    --done-color: #388e3c;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 40px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '日本';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 120px;
+    opacity: 0.07;
+    color: #fff;
+    line-height: 1;
+  }
+  .header-flag { font-size: 36px; margin-bottom: 8px; }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  header h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: #c9b99a;
+  }
+  .header-meta {
+    margin-top: 12px;
+    font-size: 11px;
+    color: #a09080;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-meta span { color: #c9b99a; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--paper2);
+    padding: 16px 24px;
+    border-bottom: 1px solid #ddd5c5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: #d5cdc0;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .progress-count { font-weight: 500; color: var(--ink); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    background: var(--ink);
+    padding: 0 12px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 10px 16px;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: #a09080;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .tab:hover { color: var(--paper); }
+  .tab.active { color: #f5c842; border-bottom-color: #f5c842; }
+
+  /* SECTIONS */
+  .section { display: none; padding: 20px 16px; }
+  .section.active { display: block; }
+
+  /* BLOCK HEADER */
+  .block-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .block-dates {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .block-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    background: #fff;
+    border: 1px solid #e0d8cc;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .day-header {
+    background: var(--paper2);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-num {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .day-toggle {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .day-card.collapsed .day-toggle { transform: rotate(-90deg); }
+  .day-body { padding: 10px 14px 14px; }
+  .day-card.collapsed .day-body { display: none; }
+
+  /* NEIGHBORHOOD */
+  .neighborhood {
+    margin-bottom: 12px;
+  }
+  .neighborhood-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 500;
+    margin-bottom: 6px;
+    margin-top: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #e0d8cc;
+  }
+
+  /* PLACE ITEM */
+  .place {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0ebe0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .place:last-child { border-bottom: none; }
+  .place-check {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: #fff;
+  }
+  .place.done .place-check {
+    background: var(--done-color);
+    border-color: var(--done-color);
+    color: #fff;
+  }
+  .place.done .place-check::after { content: '✓'; font-size: 11px; }
+  .place.done .place-name { text-decoration: line-through; color: #aaa; }
+  .place.done { opacity: 0.65; }
+  .place-info { flex: 1; }
+  .place-name { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .place-meta { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .place-tag {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .tag-eat { background: #fff3e0; color: #e65100; }
+  .tag-see { background: #e3f2fd; color: #1565c0; }
+  .tag-drink { background: #fce4ec; color: #880e4f; }
+  .tag-shop { background: #e8f5e9; color: #2e7d32; }
+  .tag-vibe { background: #f3e5f5; color: #6a1b9a; }
+  .tag-stay { background: #fff8e1; color: #f57f17; }
+  .tag-transport { background: #e0f7fa; color: #006064; }
+  .tag-nature { background: #e8f5e9; color: #1b5e20; }
+  .tag-trek { background: #ffebee; color: #b71c1c; }
+
+  /* NOTES */
+  .day-note {
+    background: #fffbf0;
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #7a6530;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  /* HOTEL BOX */
+  .hotel-box {
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .hotel-box strong { font-size: 13px; display: block; margin-bottom: 4px; }
+  .hotel-box p { color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+  /* ADD ITEM */
+  .add-area {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+  }
+  .add-input {
+    flex: 1;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+    padding: 7px 10px;
+    background: var(--paper);
+    color: var(--ink);
+    outline: none;
+  }
+  .add-input:focus { border-color: var(--red); }
+  .add-btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+  }
+  .add-btn:hover { background: var(--red); }
+
+  /* OVERVIEW */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .ov-card {
+    background: #fff;
+    border: 1px solid #e0d8cc;
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .ov-card .ov-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--red);
+  }
+  .ov-card .ov-label { font-size: 10px; color: var(--muted); letter-spacing: 0.5px; margin-top: 4px; }
+
+  .timeline {
+    background: #fff;
+    border: 1px solid #e0d8cc;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .tl-item {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid #f0ebe0;
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date {
+    background: var(--paper2);
+    padding: 10px 12px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    width: 80px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tl-date strong { color: var(--ink); font-size: 12px; display: block; }
+  .tl-content {
+    padding: 10px 14px;
+    font-size: 12px;
+    flex: 1;
+  }
+  .tl-content strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .tl-content span { color: var(--muted); font-size: 10px; }
+  .tl-dot {
+    width: 3px;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+  .tl-dot.gold { background: var(--gold); }
+  .tl-dot.green { background: #388e3c; }
+  .tl-dot.blue { background: #1565c0; }
+  .tl-dot.purple { background: #6a1b9a; }
+
+  /* TIPS */
+  .tip-card {
+    background: #fff;
+    border: 1px solid #e0d8cc;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .tip-card h4 { font-size: 13px; margin-bottom: 6px; }
+  .tip-card p, .tip-card li { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .tip-card ul { padding-left: 14px; }
+
+  @media (max-width: 400px) {
+    .overview-grid { grid-template-columns: 1fr 1fr; }
+    header h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-flag">🇯🇵</div>
+  <h1>Japão <em>— roteiro</em></h1>
+  <div class="header-meta">
+    <span>16 ago → 04 set 2025</span> · 20 dias · <span id="headerPontos">137</span> pontos
+  </div>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <div class="progress-label"><span class="progress-count" id="progressCount">0</span> / <span id="progressTotal">0</span> feitos</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('visao')">Visão Geral</div>
+  <div class="tab" onclick="showTab('tokyo')">Tokyo</div>
+  <div class="tab" onclick="showTab('fuji')">Fuji</div>
+  <div class="tab" onclick="showTab('osaka')">Osaka</div>
+  <div class="tab" onclick="showTab('kyoto')">Kyoto</div>
+  <div class="tab" onclick="showTab('dicas')">Dicas</div>
+</div>
+
+<!-- ===== VISÃO GERAL ===== -->
+<div id="tab-visao" class="section active">
+  <div class="overview-grid">
+    <div class="ov-card">
+      <div class="ov-num">20</div>
+      <div class="ov-label">dias de viagem</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" id="ovPontos">137</div>
+      <div class="ov-label">pontos mapeados</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num">5</div>
+      <div class="ov-label">regiões principais</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-num" id="ovDone">0</div>
+      <div class="ov-label">lugares visitados</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date"><strong>16 ago</strong>Sáb</div>
+      <div class="tl-dot red"></div>
+      <div class="tl-content"><strong>🛬 Chegada em Tokyo</strong><span>14:20 · Check-in · descanso</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>17–21</strong>Dom–Qui</div>
+      <div class="tl-dot red"></div>
+      <div class="tl-content"><strong>🗼 Tokyo (parte 1)</strong><span>Shibuya · Shinjuku · Asakusa · Ginza · Skytree · etc</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>22 ago</strong>Sex</div>
+      <div class="tl-dot gold"></div>
+      <div class="tl-content"><strong>🚌 Saída para Kawaguchiko</strong><span>Dorme na região do Fuji (casa do parente)</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>23 ago</strong>Sáb</div>
+      <div class="tl-dot gold"></div>
+      <div class="tl-content"><strong>🗻 Subida do Fuji-san</strong><span>Trekking de 1 dia · Trilha Yoshida</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>24 ago</strong>Dom</div>
+      <div class="tl-dot purple"></div>
+      <div class="tl-content"><strong>🚄 Kawaguchiko → Osaka</strong><span>Manhã de descanso rápido + Shinkansen · Dotonbori à noite</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>25–27</strong>Seg–Qua</div>
+      <div class="tl-dot purple"></div>
+      <div class="tl-content"><strong>🦑 Osaka</strong><span>USJ · Osaka Castle · Shinsekai · day trip Minoh/Ikoma</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>28 ago</strong>Qui</div>
+      <div class="tl-dot blue"></div>
+      <div class="tl-content"><strong>🚆 Osaka → Kyoto</strong><span>Check-in · Gion à noite</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>29–30</strong>Sex–Sáb</div>
+      <div class="tl-dot blue"></div>
+      <div class="tl-content"><strong>⛩️ Kyoto</strong><span>Men-ya Inoichi · Fushimi Inari · Arashiyama</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>31 ago</strong>Dom</div>
+      <div class="tl-dot red"></div>
+      <div class="tl-content"><strong>🚄 Kyoto → Tokyo</strong><span>Volta pra Tóquio</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>01–03 set</strong>Seg–Qua</div>
+      <div class="tl-dot red"></div>
+      <div class="tl-content"><strong>🗼 Tokyo (parte 2)</strong><span>Koto · Ueno/Yanaka/Nezu · Akihabara · Kichijoji</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date"><strong>04 set</strong>Qui</div>
+      <div class="tl-dot red"></div>
+      <div class="tl-content"><strong>✈️ Voo de volta</strong><span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOKYO ===== -->
+<div id="tab-tokyo" class="section">
+  <div class="block-header">
+    <div class="block-title">Tokyo</div>
+    <div class="block-dates">16–21 ago + 31 ago–04 set</div>
+  </div>
+  <div class="block-subtitle">10 dias (2 partes) · base recomendada: Shinjuku ou Shibuya</div>
+  <div class="day-note" style="margin: 0 16px 12px;">📍 <b>Parte 1</b> — chegada até a saída pro Fuji (16–21/08). <b>Parte 2</b> — volta de Kyoto até o voo pra casa (31/08–04/09), lá embaixo desta aba.</div>
+
+  <div class="hotel-box">
+    <strong>🏨 Onde ficar em Tokyo</strong>
+    <p>
+      <b>Melhor opção: Shinjuku</b> — hub de trem central, fácil acesso a todos os bairros, ótima vida noturna (Golden-Gai do lado). Alternativa: <b>Shibuya</b>, mais jovem e fashion. Evite Asakusa como base (mais turístico e menos central pra metrô).
+    </p>
+  </div>
+
+  <!-- DIA 1 -->
+  <div class="day-card" id="day1">
+    <div class="day-header" onclick="toggleDay('day1')">
+      <div class="day-num">DIA 1 · 16/08 Sáb</div>
+      <div class="day-title">Chegada</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">✈️ Pouso às 14:20. Chegando do Brasil com escala, vai estar destruído. Dá pra fazer check-in, uma volta rápida e uma noite leve — nada de puxar o dia.</div>
+      <div class="neighborhood-label">Shinjuku / Hotel</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Check-in no hotel</div><div class="place-meta">Deixar bagagem, descansar</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Explorar arredores do hotel</div><div class="place-meta">Comprar cartão Suica / Pasmo no metrô</div></div>
+        <div class="place-tag tag-transport">🚇 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinjuku Golden-Gai</div><div class="place-meta">Shinjuku City · barzinhos minúsculos, ótimo pra primeira noite leve</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 2 -->
+  <div class="day-card" id="day2">
+    <div class="day-header" onclick="toggleDay('day2')">
+      <div class="day-num">DIA 2 · 17/08 Dom</div>
+      <div class="day-title">Shibuya + Harajuku</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">💡 Tudo fica a 15min a pé entre si. Comece cedo em Harajuku (Takeshita fica menos lotada de manhã) e vá descendo pra Shibuya.</div>
+      <div class="neighborhood-label">Harajuku / Takeshita Street</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Marion Crêpes Takeshita Street</div><div class="place-meta">Shibuya · clássico da Takeshita, café da manhã</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Harajuku Gyozarou</div><div class="place-meta">Shibuya · gyoza icônico de Harajuku</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="neighborhood-label">Meiji Jingu</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Meiji Jingu</div><div class="place-meta">Shibuya · templo xintô no meio da floresta urbana</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="neighborhood-label">Harry Potter Zone</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Harry Potter Store</div><div class="place-meta">Shibuya · loja oficial</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Butterbeer Bar</div><div class="place-meta">Shibuya · bar temático HP</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="neighborhood-label">Shibuya</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shibuya Crossing</div><div class="place-meta">O cruzamento mais famoso do mundo · melhor à noite</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Taiyaki Sawada — Shibuya</div><div class="place-meta">Shibuya · peixinho recheado clássico</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Iyoshi Cola</div><div class="place-meta">Shibuya · cola artesanal japonesa</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Menchirashi</div><div class="place-meta">Shibuya · restaurante</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Sandwich and Cafe CHERMSIDE</div><div class="place-meta">Shibuya</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">DOG HEART</div><div class="place-meta">Shibuya · café</div></div>
+        <div class="place-tag tag-drink">☕ café</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Otter Cafe</div><div class="place-meta">Shibuya · café com lontras 🦦</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Parque Yoyogi</div><div class="place-meta">Shibuya · ao lado do Meiji Jingu · 4.4★</div></div>
+        <div class="place-tag tag-nature">🌿 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Takeshita Street Square</div><div class="place-meta">Harajuku · coração da Takeshita-dori · 4.3★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">DE FRITES STAAN HARAJUKU</div><div class="place-meta">Harajuku · bife/batata belga · 3.7★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">WAGYUMAFIA DISTRICT</div><div class="place-meta">Jingumae · burger/yakiniku de wagyu premium · 4.2★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yakiniku Ushigoro Omotesandoten</div><div class="place-meta">Omotesando · yakiniku · 4.2★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hachiko Statue</div><div class="place-meta">Shibuya · em frente à estação · 4.4★</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Estátua Moyai</div><div class="place-meta">Shibuya · escultura em pedra, perto da estação · 3.5★</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hands Shibuya</div><div class="place-meta">Loja de variedades · 4.2★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hikiniku to Come (Shibuya)</div><div class="place-meta">Hambúrguer de wagyu moído · 4.4★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">GYUKATSU Kyoto Katsugyu</div><div class="place-meta">Shibuya Dogenzaka · katsu de wagyu · 4.8★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ramenya Shima</div><div class="place-meta">Lamen bem avaliado no Tabelog · 4.3★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">I'm donut? Gluten Free Vegan Donuts</div><div class="place-meta">Filial gluten-free (a original é em Nakameguro) · 3.9★</div></div>
+        <div class="place-tag tag-eat">🍩 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">CLOUD CLUB MATCHA</div><div class="place-meta">Cafeteria · 4.7★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-drink">☕ café</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">PAKA</div><div class="place-meta">Bar · 4.6★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">A10</div><div class="place-meta">Bar · 4.0★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">SAKE CRAFTERS #38</div><div class="place-meta">Bar informal de sake · 4.8★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="day-card" id="day3">
+    <div class="day-header" onclick="toggleDay('day3')">
+      <div class="day-num">DIA 3 · 18/08 Seg</div>
+      <div class="day-title">Shinjuku + Your Name</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">💡 Shinjuku tem opção de mirante gratuito no governo metropolitano — vale pra poupar a grana do Skytree pra outro dia.</div>
+      <div class="neighborhood-label">Shinjuku</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Your Name Stairs</div><div class="place-meta">Shinjuku City · escada do anime Kimi no Na wa</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tokyo Metropolitan Government Building</div><div class="place-meta">Shinjuku · mirante gratuito, vista 360°</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinjuku Golden-Gai</div><div class="place-meta">À noite · barzinhos minúsculos e temáticos</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinjuku Gyoen</div><div class="place-meta">Jardim enorme, ótimo contraponto ao caos de Shinjuku · 4.6★</div></div>
+        <div class="place-tag tag-nature">🌸 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Omoide Yokocho Memory Lane</div><div class="place-meta">Vielas de yakitori estilo pós-guerra · 4.2★</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">POPO</div><div class="place-meta">Sanduíche · 4.5★ · região Shinjuku/Golden-Gai, confirmar endereço</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">DOLCE TACUBO</div><div class="place-meta">Sobremesa · 4.2★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-eat">🍰 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">The Little BAKERY Tokyo</div><div class="place-meta">Padaria · 3.8★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-eat">🥐 eat</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 4 -->
+  <div class="day-card" id="day4">
+    <div class="day-header" onclick="toggleDay('day4')">
+      <div class="day-num">DIA 4 · 19/08 Ter</div>
+      <div class="day-title">Asakusa + Skytree + Ginza</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">💡 Asakusa de manhã (menos lotado), Skytree logo depois (são vizinhos!), Ginza/Tsukiji à tarde.</div>
+      <div class="neighborhood-label">Asakusa / Taito City</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hatoya Asakusa</div><div class="place-meta">Taito City · café clássico</div></div>
+        <div class="place-tag tag-drink">☕ café</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Giraffa Asakusa</div><div class="place-meta">Taito City · restaurante</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Imo Pippi</div><div class="place-meta">Taito City · batata-doce artesanal</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="neighborhood-label">Sumida / Tokyo Skytree</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tokyo Skytree</div><div class="place-meta">Sumida City · torre mais alta do Japão</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="neighborhood-label">Ginza / Tsukiji · Chuo City</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Fish Market Tsukiji Outer Market</div><div class="place-meta">Chuo City · mercado de peixe, frutos do mar frescos</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ginza Tsuboyaki-imo</div><div class="place-meta">Chuo City · batata assada artesanal</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Godaime Hanayama Udon Ginza</div><div class="place-meta">Chuo City · udon premium de Ginza</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="neighborhood-label">Extras — Asakusa/Skytree/Ginza/Chiyoda</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Templo Senso-ji</div><div class="place-meta">Asakusa · templo budista mais antigo de Tóquio · 4.6★</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tower Knives Tokyo</div><div class="place-meta">Dentro do Tokyo Solamachi, base do Skytree · loja de facas · 4.6★</div></div>
+        <div class="place-tag tag-shop">🔪 shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Palácio Imperial do Japão</div><div class="place-meta">Chiyoda · castelo/jardins imperiais · 4.4★</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Kitchen Nankai Jinbocho</div><div class="place-meta">Jimbocho · curry (karê) clássico · 4.3★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ginza Lion Beer Hall</div><div class="place-meta">Ginza 5-chome · cervejaria histórica de 1934 · 4.1★</div></div>
+        <div class="place-tag tag-drink">🍺 drink</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ginza Itoya</div><div class="place-meta">Papelaria icônica de Ginza · 4.4★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Uniqlo Ginza Flagship Store</div><div class="place-meta">4.2★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">ART AQUARIUM MUSEUM</div><div class="place-meta">Nihonbashi · museu com aquários artísticos · 4.1★</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">SHOGUN PIZZA</div><div class="place-meta">Ginza · 4.7★</div></div>
+        <div class="place-tag tag-eat">🍕 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">The Pizza Bar On 38th</div><div class="place-meta">Mandarin Oriental, Nihonbashi · italiana · 4.4★</div></div>
+        <div class="place-tag tag-eat">🍕 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hekkelun</div><div class="place-meta">Toranomon/Nishi-Shinbashi · kissaten dos anos 70, pudim famoso · 4.0★</div></div>
+        <div class="place-tag tag-drink">☕ café</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 5 -->
+  <div class="day-card" id="day5">
+    <div class="day-header" onclick="toggleDay('day5')">
+      <div class="day-num">DIA 5 · 20/08 Qua</div>
+      <div class="day-title">Minato City + Meguro + Ebisu</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">💡 Giant Ghibli Clock funciona em horários específicos (10h, 12h, 15h, 18h). Confira antes de ir!</div>
+      <div class="neighborhood-label">Minato City</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Giant Ghibli Clock</div><div class="place-meta">Minato City · relógio mecânico gigante do Studio Ghibli</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Blue Note Tokyo</div><div class="place-meta">Minato City · jazz club icônico · reserva recomendada</div></div>
+        <div class="place-tag tag-drink">🎷 drink</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Bar Centifolia</div><div class="place-meta">Minato City · bar refinado</div></div>
+        <div class="place-tag tag-drink">🍸 drink</div>
+      </div>
+      <div class="neighborhood-label">Meguro / Nakameguro</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">T Nakameguro — Wagyu T-bone steak</div><div class="place-meta">Meguro City · wagyu de corte especial 🥩</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="neighborhood-label">Ebisu</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ebisu</div><div class="place-meta">Shibuya · bairro elegante, passear e jantar</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hie Shrine</div><div class="place-meta">Akasaka · santuário xintoísta famoso pelos torii vermelhos · 4.4★</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">AFURI Ebisu</div><div class="place-meta">Lamen de yuzu, um dos mais famosos de Tóquio · 4.3★</div></div>
+        <div class="place-tag tag-eat">🍜 eat</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 6 -->
+  <div class="day-card" id="day6">
+    <div class="day-header" onclick="toggleDay('day6')">
+      <div class="day-num">DIA 6 · 21/08 Qui</div>
+      <div class="day-title">Dia livre + preparação Fuji</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🗻 Amanhã é dia de Fuji! Use hoje para descansar, fazer compras de mantimentos, checar equipamentos e dormir cedo. (O Koto/Sunamachi Ginza e o Minami Chiba Circuit foram remanejados pra Parte 2, lá no fim da viagem.)</div>
+      <div class="neighborhood-label">Livre / Compras</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Comprar suprimentos para a trilha</div><div class="place-meta">Água, lanche, luvas, capuz · Don Quijote ou 7-Eleven</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Dormir cedo!</div><div class="place-meta">Saída cedo amanhã para Kawaguchiko</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-header" style="margin-top: 20px;">
+    <div class="block-title">Tokyo — Parte 2</div>
+    <div class="block-dates">31 ago – 04 set</div>
+  </div>
+  <div class="block-subtitle">5 dias · volta de Kyoto até o voo de casa</div>
+
+  <!-- DIA 7 -->
+  <div class="day-card" id="day7">
+    <div class="day-header" onclick="toggleDay('day7')">
+      <div class="day-num">DIA 16 · 31/08 Dom</div>
+      <div class="day-title">Kyoto → Tokyo</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🚄 Shinkansen Kyoto → Tokyo, ~2h15. Chegando à tarde/noite, dia de check-in e descanso, sem compromisso.</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinkansen → Tokyo</div><div class="place-meta">Saindo de Kyoto · ~2h15</div></div>
+        <div class="place-tag tag-transport">🚄 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Check-in no hotel</div><div class="place-meta">Voltando pra base em Tóquio</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 8 -->
+  <div class="day-card" id="day8">
+    <div class="day-header" onclick="toggleDay('day8')">
+      <div class="day-num">DIA 17 · 01/09 Seg</div>
+      <div class="day-title">Koto + Day trip Minami Chiba</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🏎️ Minami Chiba Circuit fica em Ichihara (~1h de Tokyo). Encaixa bem com o Koto no mesmo dia.</div>
+      <div class="neighborhood-label">Koto City</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tonkatsu Marushichi — Monzen-nakacho</div><div class="place-meta">Koto City · tonkatsu clássico de bairro</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Sunamachi Ginza Shopping Street</div><div class="place-meta">Koto City · rua de comidas, mesmo bairro do tonkatsu · 4.1★</div></div>
+        <div class="place-tag tag-eat">🍢 eat</div>
+      </div>
+      <div class="neighborhood-label">Ichihara (day trip)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Minami Chiba Circuit</div><div class="place-meta">Ichihara · kartódromo / circuito · ~1h de Tokyo</div></div>
+        <div class="place-tag tag-see">🏎️ see</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 9 -->
+  <div class="day-card" id="day9">
+    <div class="day-header" onclick="toggleDay('day9')">
+      <div class="day-num">DIA 18 · 02/09 Ter</div>
+      <div class="day-title">Ueno + Yanaka + Nezu + Akihabara</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🐱 Bairros antigos de Tóquio, todos próximos entre si — dá pra fazer a pé/metrô curto. Akihabara fica logo ao lado pra fechar o dia.</div>
+      <div class="neighborhood-label">Ueno / Yanaka / Nezu</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Parque Ueno</div><div class="place-meta">4.4★</div></div>
+        <div class="place-tag tag-nature">🌳 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hard Off & Hobby Off Ueno</div><div class="place-meta">Okachimachi Store · brechó · 3.5★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yanaka Ginza</div><div class="place-meta">Rua comercial nostálgica, tema de gatos · 4.1★</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Santuário Nezu</div><div class="place-meta">Famoso corredor de toriis vermelhos · 4.4★</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Nezu Kamachiku</div><div class="place-meta">Soba · Michelin Bib Gourmand · 4.3★</div></div>
+        <div class="place-tag tag-eat">🍜 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">TOKYO KIMONO SHOES</div><div class="place-meta">Artesanato feito com sobras de kimono · 4.9★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Nenneko-ya & Nenneko Shrine</div><div class="place-meta">"Templo de gatos" · 4.0★ · endereço exato a confirmar</div></div>
+        <div class="place-tag tag-vibe">🐱 vibe</div>
+      </div>
+      <div class="neighborhood-label">Akihabara</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">BOOKOFF Akihabara Ekimae Store</div><div class="place-meta">Brechó/usados · 3.8★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 10 -->
+  <div class="day-card" id="day10">
+    <div class="day-header" onclick="toggleDay('day10')">
+      <div class="day-num">DIA 19 · 03/09 Qua</div>
+      <div class="day-title">Kichijoji + Setagaya + últimas compras</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🗺️ Esses bairros são mais espalhados pela zona oeste/norte de Tóquio — não dá pra fazer tudo no mesmo dia com calma. Escolha 2-3 conforme a vontade; o resto fica como plano B se sobrar tempo.</div>
+      <div class="neighborhood-label">Kichijoji</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Satou Kichijoji Steak House</div><div class="place-meta">Bife · 4.5★</div></div>
+        <div class="place-tag tag-eat">🥩 eat</div>
+      </div>
+      <div class="neighborhood-label">Setagaya</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Gotoku-ji</div><div class="place-meta">O templo dos gatos de verdade, origem do maneki-neko · 4.6★</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="neighborhood-label">Sugamo / Togoshi (opcional)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Sugamo Jizodori Shopping Street</div><div class="place-meta">"A Harajuku das vovós" · 4.1★</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Togoshi-Ginza Shotengai</div><div class="place-meta">Maior rua comercial de Tóquio · 4.0★</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="neighborhood-label">Fora do centro (se sobrar tempo)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">MITSUI OUTLET PARK Tama</div><div class="place-meta">Minami-Osawa, Hachioji · outlet · 3.8★</div></div>
+        <div class="place-tag tag-shop">🛍️ shop</div>
+      </div>
+      <div class="neighborhood-label">Restaurantes sem endereço confirmado (encaixar onde der)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Meat Eat UP</div><div class="place-meta">Bife · 4.3★</div></div>
+        <div class="place-tag tag-eat">🥩 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">smash things</div><div class="place-meta">Hambúrguer · 4.7★</div></div>
+        <div class="place-tag tag-eat">🍔 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yatai Ramen Shunya Chan</div><div class="place-meta">Lamen · 3.6★</div></div>
+        <div class="place-tag tag-eat">🍜 eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yakiniku Takatoen</div><div class="place-meta">Yakiniku · 4.4★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yakiniku Miyabi</div><div class="place-meta">Yakiniku · 4.6★</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 11 -->
+  <div class="day-card" id="day11">
+    <div class="day-header" onclick="toggleDay('day11')">
+      <div class="day-num">DIA 20 · 04/09 Qui</div>
+      <div class="day-title">Voo de volta ✈️</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">✈️ Dependendo do horário do voo, dá pra fazer manhã livre em Tóquio antes de ir pro aeroporto (Haneda ou Narita, dependendo da companhia).</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Check-out do hotel</div><div class="place-meta">Guarda bagagem se o voo for à tarde</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Aeroporto (Haneda ou Narita)</div><div class="place-meta">Confirmar qual aeroporto conforme a passagem</div></div>
+        <div class="place-tag tag-transport">✈️ trans</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FUJI ===== -->
+<div id="tab-fuji" class="section">
+  <div class="block-header">
+    <div class="block-title">Fuji-san</div>
+    <div class="block-dates">22–23 ago</div>
+  </div>
+  <div class="block-subtitle">2 dias · hospedagem com parente local</div>
+  <div class="day-note" style="margin: 0 16px 12px;">⚠️ Como Osaka agora começa no dia 24 (um dia mais cedo que antes), o dia de recuperação pós-escalada virou a manhã do dia de viagem — veja no início da aba Osaka.</div>
+
+  <div class="day-card" id="dayf1">
+    <div class="day-header" onclick="toggleDay('dayf1')">
+      <div class="day-num">DIA 7 · 22/08 Sex</div>
+      <div class="day-title">Tokyo → Kawaguchiko</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🚌 Ônibus direto Shinjuku → Kawaguchiko (Keio Bus, ~2h). Sai de manhã, aproveite a tarde na região antes da subida.</div>
+      <div class="neighborhood-label">Kawaguchiko / chegada</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Chegada em Kawaguchiko</div><div class="place-meta">Ônibus de Shinjuku ~2h</div></div>
+        <div class="place-tag tag-transport">🚌 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">LAWSON Kawaguchiko Station</div><div class="place-meta">Fujikawaguchiko · famoso ponto foto com Fuji ao fundo</div></div>
+        <div class="place-tag tag-see">📸 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tenku no Torii</div><div class="place-meta">Fujikawaguchiko · torii suspenso com vista pro Fuji</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Descanso na casa do parente</div><div class="place-meta">Dormir cedo! Subida começa de madrugada</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayf2">
+    <div class="day-header" onclick="toggleDay('dayf2')">
+      <div class="day-num">DIA 8 · 23/08 Sáb</div>
+      <div class="day-title">🗻 Subida do Fuji-san</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">⚠️ Dia inteiro dedicado. Trilha Yoshida: saída da 5ª estação (~2300m), cume a 3776m. Subida ~6h, descida ~4h. Leve roupa quente — no topo faz muito frio mesmo em agosto.</div>
+      <div class="neighborhood-label">Trilha Yoshida</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Saída para a 5ª estação</div><div class="place-meta">Madrugada/manhã cedo · ônibus ou carro</div></div>
+        <div class="place-tag tag-transport">🚌 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Subida — Yoshida Trail</div><div class="place-meta">5ª Estação → Cume (3776m) · ~6h</div></div>
+        <div class="place-tag tag-trek">🥾 trek</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Cume do Fuji-san ⛰️</div><div class="place-meta">Goraiko (nascer do sol) se a subida for noturna</div></div>
+        <div class="place-tag tag-nature">🌄 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Descida</div><div class="place-meta">Trilha de descida (Subashiri) · ~4h</div></div>
+        <div class="place-tag tag-trek">🥾 trek</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== OSAKA ===== -->
+<div id="tab-osaka" class="section">
+  <div class="block-header">
+    <div class="block-title">Osaka</div>
+    <div class="block-dates">24–27 ago</div>
+  </div>
+  <div class="block-subtitle">4 dias · base recomendada: Namba ou Shinsaibashi</div>
+
+  <div class="hotel-box">
+    <strong>🏨 Onde ficar em Osaka</strong>
+    <p><b>Namba</b> — melhor localização, no coração de tudo. Dotonbori a pé, metrô fácil para USJ e day trips. <b>Shinsaibashi</b> — alternativa elegante, shopping e restaurantes. Evite Umeda se quiser estar perto dos pontos da sua lista.</p>
+  </div>
+
+  <div class="day-card" id="dayo1">
+    <div class="day-header" onclick="toggleDay('dayo1')">
+      <div class="day-num">DIA 9 · 24/08 Dom</div>
+      <div class="day-title">Kawaguchiko → Osaka + Namba</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">☀️ Dia corrido: manhã de descanso rápido em Kawaguchiko, depois ônibus até Mishima/Shin-Fuji + Shinkansen até Osaka (~3h total). Chegando à tarde/noite, ainda dá pra curtir o Dotonbori.</div>
+      <div class="neighborhood-label">Kawaguchiko (manhã, opcional)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Oishi Park</div><div class="place-meta">Fujikawaguchiko · jardim com vista pro Fuji · rapidinho antes de ir</div></div>
+        <div class="place-tag tag-nature">🌸 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinkansen → Osaka</div><div class="place-meta">Via Mishima/Shin-Fuji · ~3h total</div></div>
+        <div class="place-tag tag-transport">🚄 trans</div>
+      </div>
+      <div class="neighborhood-label">Namba / Dotonbori (à noite)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Dotonbori</div><div class="place-meta">Osaka · canal icônico, melhor à noite com as luzes</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hozenji Yokocho</div><div class="place-meta">Osaka · beco histórico com restaurantes tradicionais</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Namba Yasaka Jinja</div><div class="place-meta">Osaka · santuário com estátua de leão gigante</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Rikuro's Namba Main Branch</div><div class="place-meta">Osaka · cheesecake jiggly famosíssimo</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yakiniku Rikimaru Nanba Dotonbori</div><div class="place-meta">Osaka · yakiniku no coração do Dotonbori</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Nikya Dotonbori Store</div><div class="place-meta">Osaka · restaurante</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayo2">
+    <div class="day-header" onclick="toggleDay('dayo2')">
+      <div class="day-num">DIA 10 · 25/08 Seg</div>
+      <div class="day-title">USJ — dia inteiro 🎢</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🎢 Dia inteiro no USJ. Compre ingresso com Express Pass antecipado se quiser fazer tudo sem fila longa. Abrem às 8h30.</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Universal Studios Japan</div><div class="place-meta">Osaka · ingresso + Express Pass recomendado</div></div>
+        <div class="place-tag tag-vibe">🎡 vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Super Nintendo World</div><div class="place-meta">USJ · área temática do Mario · precisa de ingresso extra</div></div>
+        <div class="place-tag tag-vibe">🍄 vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">The Wizarding World of Harry Potter</div><div class="place-meta">USJ · Hogsmeade, Butterbeer, varinha</div></div>
+        <div class="place-tag tag-vibe">⚡ vibe</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayo3">
+    <div class="day-header" onclick="toggleDay('dayo3')">
+      <div class="day-num">DIA 11 · 26/08 Ter</div>
+      <div class="day-title">Osaka Castle + Shinsekai</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="neighborhood-label">Osaka Castle</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Osaka Castle</div><div class="place-meta">Osaka · castelo histórico do século XVI</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="neighborhood-label">Shinsekai / Tsutenkaku</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinsekai</div><div class="place-meta">Osaka · bairro retrô anos 50, comida de rua</div></div>
+        <div class="place-tag tag-vibe">✨ vibe</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tsutenkaku</div><div class="place-meta">Osaka · torre ícone de Shinsekai</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="neighborhood-label">Yakiniku</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Kitan Hibiki</div><div class="place-meta">Osaka · yakiniku premium</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Yakiniku Kitan Hozenji</div><div class="place-meta">Osaka · yakiniku no Hozenji</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">MooKEN</div><div class="place-meta">Osaka · restaurante</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Bear Paw Cafe</div><div class="place-meta">Osaka · café temático</div></div>
+        <div class="place-tag tag-drink">☕ café</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayo4">
+    <div class="day-header" onclick="toggleDay('dayo4')">
+      <div class="day-num">DIA 12 · 27/08 Qua</div>
+      <div class="day-title">Day trip — Minoh ou Ikoma</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🌿🎡 Escolha um dos dois — os dois ficam a ~30min de Osaka, mas em direções diferentes. Minoh é natureza + templo; Ikoma é templo + parque de diversões com vista.</div>
+      <div class="neighborhood-label">Opção A — Minoh (trem Hankyu)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Minoh Park</div><div class="place-meta">Minoh · parque natural nos arredores de Osaka</div></div>
+        <div class="place-tag tag-nature">🌿 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Minoh Falls</div><div class="place-meta">Minoh · cachoeira linda, trilha de 2km</div></div>
+        <div class="place-tag tag-nature">💧 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Katsuo-ji Temple</div><div class="place-meta">Minoh · templo famoso pelos darumas</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="neighborhood-label">Opção B — Ikoma (trem Kintetsu)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hozanji Temple</div><div class="place-meta">Ikoma · templo histórico na montanha</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Ikoma Amusement Park</div><div class="place-meta">Ikoma · parque de diversões no topo da montanha</div></div>
+        <div class="place-tag tag-vibe">🎡 vibe</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayoExtras">
+    <div class="day-header" onclick="toggleDay('dayoExtras')">
+      <div class="day-num">EXTRAS · se sobrar tempo</div>
+      <div class="day-title">AONIYOSHI + resto de Kawaguchiko</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🚃 Com só 4 dias em Osaka não sobra espaço pra um segundo day trip. Se algum plano cair (chuva, cansaço etc.), essas são as opções de reserva.</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">大阪難波 AONIYOSHI</div><div class="place-meta">Trem turístico Kintetsu Osaka-Namba ↔ Nara, com experiência gastronômica a bordo</div></div>
+        <div class="place-tag tag-transport">🚃 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Chureito Pagoda</div><div class="place-meta">Fujiyoshida · não deu pra encaixar na manhã corrida do Dia 9</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Saiko Iyashi no Sato Nenba</div><div class="place-meta">Fujikawaguchiko · vila histórica reconstruída</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KYOTO ===== -->
+<div id="tab-kyoto" class="section">
+  <div class="block-header">
+    <div class="block-title">Kyoto</div>
+    <div class="block-dates">28–30 ago</div>
+  </div>
+  <div class="block-subtitle">3 dias · base recomendada: Gion ou Kawaramachi</div>
+
+  <div class="hotel-box">
+    <strong>🏨 Onde ficar em Kyoto</strong>
+    <p><b>Gion</b> — bairro das gueixas, atmosfera única, ótima localização. <b>Kawaramachi</b> — mais movimentado, perto de restaurantes e transporte. Ryokan em Gion é a experiência ideal se o orçamento permitir.</p>
+  </div>
+
+  <div class="day-card" id="dayk1">
+    <div class="day-header" onclick="toggleDay('dayk1')">
+      <div class="day-num">DIA 13 · 28/08 Qui</div>
+      <div class="day-title">Osaka → Kyoto</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">🚄 Osaka → Kyoto são 15 minutos de Shinkansen. Check-in e explore Gion à noite.</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Shinkansen → Kyoto</div><div class="place-meta">Saindo de Osaka · ~15min</div></div>
+        <div class="place-tag tag-transport">🚄 trans</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Check-in Kyoto</div><div class="place-meta">Gion ou Kawaramachi</div></div>
+        <div class="place-tag tag-stay">🏨 stay</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">VINYL RECORD MUSIC BAR P.M.S.</div><div class="place-meta">Kyoto · bar de vinil, ótimo pra primeira noite</div></div>
+        <div class="place-tag tag-drink">🎵 drink</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayk2">
+    <div class="day-header" onclick="toggleDay('dayk2')">
+      <div class="day-num">DIA 14 · 29/08 Sex</div>
+      <div class="day-title">Kyoto — explorar (seus salvos)</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">💡 Kyoto tem muito mais além da sua lista, mas esses são os seus pontos salvos.</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Men-ya Inoichi</div><div class="place-meta">Kyoto · ramen premiado · chegar cedo, fila</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Hikiniku to Come (Kyoto)</div><div class="place-meta">Kyoto · hambúrguer de wagyu moído</div></div>
+        <div class="place-tag tag-eat">🍽️ eat</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="day-card" id="dayk3">
+    <div class="day-header" onclick="toggleDay('dayk3')">
+      <div class="day-num">DIA 15 · 30/08 Sáb</div>
+      <div class="day-title">Fushimi Inari + Arashiyama</div>
+      <div class="day-toggle">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="day-note">✨ Com o dia extra que sobrou em Kyoto, dá pra fazer os dois clássicos que faltavam na sua lista. Fushimi Inari de manhã cedo (evita multidão), Arashiyama à tarde.</div>
+      <div class="neighborhood-label">Fushimi Inari (manhã)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Fushimi Inari Taisha</div><div class="place-meta">Milhares de torii vermelhos subindo a montanha · ir cedo</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="neighborhood-label">Arashiyama (tarde)</div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Arashiyama Bamboo Grove</div><div class="place-meta">Floresta de bambu icônica</div></div>
+        <div class="place-tag tag-nature">🎋 nature</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Togetsukyo Bridge</div><div class="place-meta">Ponte sobre o rio Katsura, vista clássica de Arashiyama</div></div>
+        <div class="place-tag tag-see">👀 see</div>
+      </div>
+      <div class="place" onclick="togglePlace(this)">
+        <div class="place-check"></div>
+        <div class="place-info"><div class="place-name">Tenryu-ji Temple</div><div class="place-meta">Templo com jardim zen, patrimônio da UNESCO</div></div>
+        <div class="place-tag tag-see">⛩️ see</div>
+      </div>
+      <div class="add-area">
+        <input class="add-input" placeholder="+ adicionar lugar..." onkeydown="if(event.key==='Enter')addPlace(this)">
+        <button class="add-btn" onclick="addPlace(this.previousElementSibling)">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DICAS ===== -->
+<div id="tab-dicas" class="section">
+  <div class="block-header">
+    <div class="block-title">Dicas</div>
+  </div>
+  <div class="block-subtitle" style="margin-bottom:16px">Logística e informações úteis</div>
+
+  <div class="tip-card">
+    <h4>💳 Dinheiro & Cartão</h4>
+    <ul>
+      <li>Leve Wise Card — funciona bem em caixas 7-Eleven e Japan Post</li>
+      <li>Muitos lugares aceitam só dinheiro — sempre tenha ¥10.000 em mãos</li>
+      <li>Rota BRL → USD → JPY costuma dar câmbio melhor</li>
+    </ul>
+  </div>
+
+  <div class="tip-card">
+    <h4>🚇 Transporte</h4>
+    <ul>
+      <li>Compre cartão IC (Suica/Pasmo) no aeroporto — funciona em metrô, ônibus e até lojas de conveniência</li>
+      <li>JR Pass vale a pena se vai usar Shinkansen várias vezes</li>
+      <li>Ônibus Shinjuku → Kawaguchiko: Keio Bus, reserva online recomendada</li>
+    </ul>
+  </div>
+
+  <div class="tip-card">
+    <h4>🗻 Fuji-san</h4>
+    <ul>
+      <li>Permit obrigatório para Trilha Yoshida — parente local vai providenciar</li>
+      <li>Leve: roupa quente (no topo faz ~5°C em agosto), luvas, touca, impermeável</li>
+      <li>Bastão de trekking: aluga na 5ª estação por ¥500</li>
+      <li>Comida de montanha é cara — leve snacks de baixo</li>
+    </ul>
+  </div>
+
+  <div class="tip-card">
+    <h4>🎢 USJ</h4>
+    <ul>
+      <li>Compre ingresso + Express Pass online com antecedência</li>
+      <li>Super Nintendo World precisa de timed entry — reservar no app do USJ</li>
+      <li>Chegar na abertura (8h30) faz diferença enorme nas filas</li>
+    </ul>
+  </div>
+
+  <div class="tip-card">
+    <h4>📱 Apps essenciais</h4>
+    <ul>
+      <li><b>Google Maps</b> — funciona bem para metrô no Japão</li>
+      <li><b>Hyperdia ou Navitime</b> — rotas de trem mais detalhadas</li>
+      <li><b>Google Translate</b> — câmera de tradução salva vidas</li>
+      <li><b>Tabelog</b> — avaliações de restaurantes japoneses</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleDay(id) {
+    document.getElementById(id).classList.toggle('collapsed');
+  }
+
+  function togglePlace(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function addPlace(input) {
+    const val = input.value.trim();
+    if (!val) return;
+    const area = input.closest('.day-body') || input.closest('.section');
+    const place = document.createElement('div');
+    place.className = 'place';
+    place.onclick = function() { togglePlace(this); };
+    place.innerHTML = `
+      <div class="place-check"></div>
+      <div class="place-info"><div class="place-name">${val}</div><div class="place-meta">adicionado manualmente</div></div>
+      <div class="place-tag tag-vibe">✏️</div>
+    `;
+    input.closest('.add-area').before(place);
+    input.value = '';
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.place').length;
+    const done = document.querySelectorAll('.place.done').length;
+    const pct = all ? Math.round(done / all * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = done;
+    document.getElementById('progressTotal').textContent = all;
+    document.getElementById('ovDone').textContent = done;
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
